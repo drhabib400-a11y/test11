@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b63">
+<title>آزمایش حبیب</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef3f8;font-family:Tahoma,Arial,sans-serif;color:#17324d;padding:20px}
+main{width:min(100%,430px);background:white;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 12px 40px #17324d18}
+h1{font-size:25px;margin:0 0 12px}p{line-height:2;color:#526579}
+button{border:0;border-radius:12px;background:#145b91;color:white;font-size:17px;padding:14px 28px;cursor:pointer}
+#result{min-height:32px;margin-top:22px;font-weight:bold;color:#167447}
+small{display:block;margin-top:28px;color:#8292a2}
+</style>
+</head>
+<body>
+<main>
+<h1>آزمایش حبیب</h1>
+<p>این یک برنامه آزمایشی ساده برای بررسی عملکرد GitHub است.</p>
+<button id="test">شروع آزمایش</button>
+<div id="result" aria-live="polite"></div>
+<small>نسخه ۱٫۰ — ساخته‌شده در GitHub</small>
+</main>
+<script>
+document.getElementById('test').addEventListener('click',function(){
+ document.getElementById('result').textContent='برنامه درست کار می‌کند';
+});
+</script>
+</body>
+</html>
