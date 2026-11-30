@@ -1,31 +1,21 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b63">
-<title>آزمایش حبیب</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123b63"><meta name="description" content="تبدیل عکس دست‌نویس به متن فارسی"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><title>دست‌نویس حبیب</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef3f8;font-family:Tahoma,Arial,sans-serif;color:#17324d;padding:20px}
-main{width:min(100%,430px);background:white;border-radius:22px;padding:30px 24px;text-align:center;box-shadow:0 12px 40px #17324d18}
-h1{font-size:25px;margin:0 0 12px}p{line-height:2;color:#526579}
-button{border:0;border-radius:12px;background:#145b91;color:white;font-size:17px;padding:14px 28px;cursor:pointer}
-#result{min-height:32px;margin-top:22px;font-weight:bold;color:#167447}
-small{display:block;margin-top:28px;color:#8292a2}
-</style>
-</head>
-<body>
-<main>
-<h1>آزمایش حبیب</h1>
-<p>این یک برنامه آزمایشی ساده برای بررسی عملکرد GitHub است.</p>
-<button id="test">شروع آزمایش</button>
-<div id="result" aria-live="polite"></div>
-<small>نسخه ۱٫۰ — ساخته‌شده در GitHub</small>
-</main>
-<script>
-document.getElementById('test').addEventListener('click',function(){
- document.getElementById('result').textContent='برنامه درست کار می‌کند';
-});
-</script>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#19334c;font-family:Tahoma,Arial,sans-serif}header{background:linear-gradient(135deg,#123b63,#1d659b);color:white;text-align:center;padding:25px 15px 32px}h1{font-size:25px;margin:0 0 8px}header p{font-size:13px;margin:0;color:#d9e8f5}main{width:min(100% - 24px,620px);margin:-12px auto 25px}.panel{background:white;border:1px solid #dce5ed;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #183d5a0b}h2{font-size:16px;margin:0 0 13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}button,.filebtn{font:inherit;border:0;border-radius:12px;padding:13px 10px;cursor:pointer;text-align:center;font-size:14px}.primary{background:#1769aa;color:white}.soft{background:#e8f1f8;color:#123b63}.filebtn input{display:none}button:disabled{opacity:.45}#preview{display:none;width:100%;max-height:330px;object-fit:contain;background:#f4f6f8;border-radius:12px;margin-top:12px}.hint{font-size:12px;color:#66798c;line-height:1.9;margin:12px 0 0}#progressWrap{display:none;margin-top:14px}progress{width:100%;height:12px;accent-color:#1769aa}#status{font-size:12px;color:#66798c;margin-top:7px;line-height:1.8}textarea{width:100%;min-height:210px;border:1px solid #dce5ed;border-radius:12px;padding:13px;font:16px/2 Tahoma,Arial,sans-serif;resize:vertical;color:#172f46;direction:rtl}.result-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.result-actions button{font-size:12px;padding:12px 5px}footer{text-align:center;color:#8392a0;font-size:11px;padding:8px 0 22px}@media(max-width:370px){.actions{grid-template-columns:1fr}.result-actions{grid-template-columns:1fr 1fr}}
+</style></head><body><header><h1>دست‌نویس حبیب</h1><p>تبدیل عکس نوشته به متن تایپ‌شده</p></header><main>
+<section class="panel"><h2>۱. عکس نوشته را انتخاب کنید</h2><div class="actions"><label class="filebtn primary">گرفتن عکس با دوربین<input id="camera" type="file" accept="image/*" capture="environment"></label><label class="filebtn soft">انتخاب عکس از گوشی<input id="gallery" type="file" accept="image/*"></label></div><img id="preview" alt="پیش‌نمایش عکس"><p class="hint">برای نتیجه بهتر، نوشته واضح، بدون سایه و از روبه‌رو عکس‌برداری شود.</p></section>
+<section class="panel"><h2>۲. تبدیل تصویر به متن</h2><button id="run" class="primary" style="width:100%" disabled>شروع تشخیص متن فارسی</button><div id="progressWrap"><progress id="progress" max="100" value="0"></progress><div id="status">آماده‌سازی…</div></div><p class="hint">بار اول اتصال اینترنت لازم است تا موتور تشخیص و بسته زبان فارسی دریافت شود. دقت تشخیص دست‌خط به وضوح و خوانایی نوشته بستگی دارد.</p></section>
+<section class="panel"><h2>۳. متن تشخیص‌داده‌شده (قابل ویرایش)</h2><textarea id="output" placeholder="متن استخراج‌شده اینجا نمایش داده می‌شود…"></textarea><div class="result-actions"><button id="copy" class="soft">کپی متن</button><button id="download" class="soft">ذخیره فایل متنی</button><button id="clear" class="soft">پاک‌کردن</button></div></section><footer>نسخه ۱٫۰ — دست‌نویس حبیب</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script>
+const $=id=>document.getElementById(id);let selectedFile=null;
+function choose(f){if(!f)return;if(!f.type.startsWith('image/')){alert('لطفاً فایل تصویری انتخاب کنید.');return}selectedFile=f;$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';$('run').disabled=false;$('progressWrap').style.display='none'}
+$('camera').onchange=e=>choose(e.target.files[0]);$('gallery').onchange=e=>choose(e.target.files[0]);
+$('run').onclick=async()=>{if(!selectedFile)return;if(!window.Tesseract){$('progressWrap').style.display='block';$('status').textContent='موتور تشخیص بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه‌سازی کنید.';return}$('run').disabled=true;$('progressWrap').style.display='block';$('progress').value=0;$('status').textContent='در حال آماده‌سازی موتور تشخیص فارسی…';let worker;
+try{worker=await Tesseract.createWorker('fas',1,{logger:m=>{if(m.status)$('status').textContent=m.status==='recognizing text'?'در حال خواندن نوشته…':m.status==='loading language traineddata'?'در حال دریافت زبان فارسی…':m.status==='loading tesseract core'?'در حال آماده‌سازی موتور…':m.status;if(m.progress!=null)$('progress').value=Math.round(m.progress*100)}},{langPath:'https://tessdata.projectnaptha.com/4.0.0'});const r=await worker.recognize(selectedFile);$('output').value=(r.data.text||'').trim();$('status').textContent=$('output').value?'تشخیص تمام شد؛ متن را بررسی و اصلاح کنید.':'متنی پیدا نشد؛ عکس واضح‌تری امتحان کنید.'}
+catch(e){console.error(e);$('status').textContent='تشخیص انجام نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.'}
+finally{if(worker)try{await worker.terminate()}catch(e){}$('run').disabled=false}};
+$('copy').onclick=async()=>{let t=$('output').value;if(!t){alert('متنی برای کپی وجود ندارد.');return}try{await navigator.clipboard.writeText(t)}catch(e){$('output').select();document.execCommand('copy')}$('status').textContent='متن کپی شد.'};
+$('download').onclick=()=>{let t=$('output').value;if(!t){alert('متنی برای ذخیره وجود ندارد.');return}let a=document.createElement('a');let u=URL.createObjectURL(new Blob(['\ufeff',t],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='matn-dastnevis.txt';a.click();URL.revokeObjectURL(u)};
+$('clear').onclick=()=>{$('output').value='';$('status').textContent='متن پاک شد.'};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
